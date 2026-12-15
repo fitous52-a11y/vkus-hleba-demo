@@ -1,5 +1,4 @@
 const photos=['sourdough','croissant','apple-pie','rye','cinnamon-roll','cabbage-pie']
-const photos=['sourdough','croissant','apple-pie','rye','cinnamon-roll','cabbage-pie']
 const $=s=>document.querySelector(s), modal=$('dialog'), form=$('form'), fields=form.elements
 let products=[],cart={},token=crypto.randomUUID()
 const money=n=>n/100+' ₽'
