@@ -1,7 +1,7 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Вкус хлеба · Пекарня в Нижнем Новгороде</title><link rel="stylesheet" href="style.css">
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Вкус хлеба · Пекарня в Нижнем Новгороде</title><link rel="stylesheet" href="style.css?v=3"><script>if('scrollRestoration'in history)history.scrollRestoration='manual';window.addEventListener('pageshow',()=>{if(location.hash)history.replaceState(null,document.title,location.pathname+location.search);const root=document.documentElement,behavior=root.style.scrollBehavior;root.style.scrollBehavior='auto';window.scrollTo(0,0);requestAnimationFrame(()=>requestAnimationFrame(()=>{window.scrollTo(0,0);root.style.scrollBehavior=behavior}))},{once:true})</script>
 <body id="top">
 <header><a class="brand" href="#top"><svg width="48" height="48" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 35C0 13 32 4 46 23Q53 36 42 39Q25 43 9 39Q5 38 4 35ZM7 34Q25 38 45 34M21 14Q13 19 13 27M31 14Q22 19 22 28M40 17Q32 21 32 28"/></svg>Вкус хлеба</a>
-<nav><a href="#menu">Меню</a><a href="#ways">Самовывоз и доставка</a><a href="#contacts">Контакты</a></nav>
+<nav><a href="#menu">Меню</a><a href="#quizzes">Квизы и калькулятор</a><a href="#ways">Самовывоз и доставка</a><a href="#contacts">Контакты</a></nav>
 <button id="bag"><svg width="21" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 7H20L21 21H3ZM8 10V6a4 4 0 0 1 8 0v4"/></svg><span>Моя заявка</span><b id="num" aria-live="polite">0</b></button></header>
 <main><section class="hero"><img fetchpriority="high" src="bread.jpg" alt="Разрезанная буханка с золотистой корочкой на деревянной доске"><div class="intro">
 <div class="eyebrow">Пекарня в Нижнем Новгороде</div>
@@ -12,6 +12,14 @@
 <section id="menu"><div class="row"><h2>Меню пекарни</h2><div id="filters"></div></div>
 <p class="hint">Демо-меню · Фото, состав и цены приведены для примера. Наличие уточнит пекарь.</p>
 <div id="grid">Загружаем меню…</div></section>
+<section id="quizzes"><div class="quiz-heading"><div><div class="eyebrow">Немного полезного</div><h2>Выберите, с чего начать</h2></div><p>Ответьте на несколько вопросов — и мы подскажем, какой хлеб выбрать, как его хранить или сколько взять домой.</p></div>
+<div class="quiz-grid">
+<article class="quiz-card"><span class="quiz-icon" aria-hidden="true">♨</span><h3>Какой хлеб вам подойдёт?</h3><p>Подберём хлеб под ваши привычки и любимый вкус.</p><button class="quiz-start" data-quiz="bread">Подобрать хлеб <span>→</span></button></article>
+<article class="quiz-card"><span class="quiz-icon" aria-hidden="true">⌂</span><h3>Как сохранить хлеб свежим?</h3><p>Получите короткие советы по хранению вашей покупки.</p><button class="quiz-start" data-quiz="storage">Узнать советы <span>→</span></button></article>
+<article class="quiz-card"><span class="quiz-icon" aria-hidden="true">✳</span><h3>Ваш хлебный вкус</h3><p>Пройдите мини-тест и найдите свой хлебный характер.</p><button class="quiz-start" data-quiz="taste">Узнать свой вкус <span>→</span></button></article>
+<article class="quiz-card"><span class="quiz-icon" aria-hidden="true">♡</span><h3>Сколько хлеба взять домой?</h3><p>Соберите примерную корзину для семьи на несколько дней.</p><button class="quiz-start" data-quiz="basket">Собрать корзину <span>→</span></button></article>
+</div>
+<article class="energy-card"><div><div class="eyebrow">Калькулятор порции</div><h3>Сколько энергии в моей порции?</h3><p>Выберите изделие и укажите вес порции, чтобы увидеть ориентировочную калорийность.</p></div><form id="energy-form"><label for="energy-product">Что вы выбрали?</label><select id="energy-product" name="product" required></select><label for="energy-grams">Вес порции, г</label><input id="energy-grams" name="grams" type="number" min="10" max="2000" value="50" required><button class="primary">Посчитать энергию</button><output id="energy-result" aria-live="polite"></output></form><p class="energy-note">Расчёт демонстрационный и ориентировочный. Значения нужно проверить по фактическим рецептурам пекарни. Калькулятор не прогнозирует изменения веса.</p></article></section>
 <section id="ways"><h2>Как получить заказ</h2><div class="pair"><article><h3>Самовывоз</h3>Выберите удобное время в заявке. Перед поездкой дождитесь подтверждения наличия и времени выдачи.</article><article><h3>Доставка</h3>Укажите адрес. Сотрудник проверит возможность доставки и согласует стоимость курьера отдельно. Оплаты на сайте нет.</article></div></section></main>
 <footer id="contacts"><h2>Как нас найти</h2><p>Нижний Новгород, ул. Октябрьской Революции, 43</p><a class="primary" href="https://yandex.ru/maps/47/nizhny-novgorod/?text=Нижний+Новгород+Октябрьской+Революции+43" target="_blank" rel="noopener">Открыть в Яндекс Картах ↗</a><p>Демонстрационная версия. Адрес требует проверки, график и телефон уточняются.</p></footer>
 <dialog aria-labelledby="heading"><button id="close" aria-label="Закрыть">×</button><h2 id="heading">Моя заявка</h2><div id="lines"></div>
@@ -23,6 +31,8 @@
 <label>Комментарий к заявке<textarea name="comment" maxlength="500"></textarea></label>
 <p>Тестовая форма. Используйте вымышленные данные. Заявка сохраняется только в браузере для показа демо. Пекарня её не получит, данные не отправляются.</p>
 <label><input required name="consent" type="checkbox"> Согласен на сохранение данных для обработки заявки</label>
-<p role="alert" id="err"></p><button class="primary">Отправить тестовую заявку</button></form></dialog><script src="app.js?v=2"></script></body></html>
+<p role="alert" id="err"></p><button class="primary">Отправить тестовую заявку</button></form></dialog><dialog id="quiz-dialog" aria-labelledby="quiz-title"><button id="quiz-close" aria-label="Закрыть">×</button><div id="quiz-content"></div></dialog><script src="app.js?v=3"></script><script src="quizzes.js?v=2"></script></body></html>
+
+
 
 
