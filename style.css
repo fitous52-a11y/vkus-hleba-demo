@@ -26,7 +26,7 @@ h1,h2,h3{font:normal clamp(62px,6.45vw,116px)/.98 Georgia,"Times New Roman",seri
 h1{color:var(--ink);font-size:clamp(62px,6.45vw,96px);letter-spacing:-.04em}
 h1 span{color:var(--rust)}
 .intro p{font-size:clamp(18px,1.4vw,23px);line-height:1.55}
-.actions{gap:28px;margin-top:34px}
+.actions{flex-wrap:wrap;gap:12px;margin-top:34px}
 .primary{min-height:54px;background:var(--red);color:white;border:0;padding:0 27px;width:fit-content;gap:20px}
 .primary:hover{background:var(--hover);color:white}.primary span{font-size:24px;font-weight:400}
 .route{border-bottom:1px solid currentColor}
@@ -129,5 +129,6 @@ input[type=checkbox]{width:20px;height:20px;vertical-align:middle}
   .brand-logo { width: 38px; height: 38px; }
 }
 
-.intro .preorder-link { margin: 10px 0 0; font-size: 16px; }
-.preorder-link a { display: inline-flex; color: var(--rust); text-decoration: underline; text-underline-offset: 4px; }
+
+
+.actions .primary { padding-inline: 20px; text-align: center; }
