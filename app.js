@@ -19,7 +19,16 @@ $('#order-online').addEventListener('click', event => {
  update()
  modal.showModal()
 })
-$('#order-pies').addEventListener('click', () => filter(4))
+$('#order-for-date').addEventListener('click', event => {
+ if (!Object.values(cart).some(count => count > 0)) {
+  filter(0)
+  return
+ }
+ event.preventDefault()
+ update()
+ modal.showModal()
+ fields.when.focus()
+})
 fields.method.onchange = syncDelivery
 window.addEventListener('pageshow', syncDelivery)
 syncDelivery()
