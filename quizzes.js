@@ -61,15 +61,9 @@ document.querySelector('#quiz-close').onclick=()=>quizDialog.close()
 quizDialog.addEventListener('click',event=>{if(event.target===quizDialog)quizDialog.close()})
 function setQuizProducts(items){
  products=items||[]
- const select=document.querySelector('#energy-product');select.replaceChildren()
- products.forEach(product=>{const option=document.createElement('option');option.value=product.id;option.textContent=product.name;select.append(option)})
+
 }
 document.addEventListener('bakery:products',event=>setQuizProducts(event.detail))
 if(window.vkusBread)setQuizProducts(window.vkusBread.getProducts())
-const kcalFor=product=>/круассан/i.test(product.name)?406:/пирог/i.test(product.name)?280:/бородин|ржан/i.test(product.name)?210:/булоч/i.test(product.name)?380:/пирож/i.test(product.name)?250:250
-document.querySelector('#energy-form').addEventListener('submit',event=>{
- event.preventDefault()
- const product=products.find(item=>item.id===Number(document.querySelector('#energy-product').value)),grams=Number(document.querySelector('#energy-grams').value)
- document.querySelector('#energy-result').textContent=product&&grams>0?`В порции примерно ${Math.round(kcalFor(product)*grams/100)} ккал`:'Выберите изделие из меню.'
-})
+
 })();
