@@ -121,3 +121,13 @@ input[type=checkbox]{width:20px;height:20px;vertical-align:middle}
 #close::before, #quiz-close::before { transform: rotate(45deg); }
 #close::after, #quiz-close::after { transform: rotate(-45deg); }
 .step button[data-plus]::after { transform: rotate(90deg); }
+
+.brand-logo { object-fit: contain; flex: 0 0 auto; border-radius: 6px; }
+.hint a { display: inline; min-height: 0; color: var(--red); text-decoration: underline; }
+.product-weight { margin: 0 0 8px; }
+@media (max-width: 760px) {
+  .brand-logo { width: 38px; height: 38px; }
+}
+
+.intro .preorder-link { margin: 10px 0 0; font-size: 16px; }
+.preorder-link a { display: inline-flex; color: var(--rust); text-decoration: underline; text-underline-offset: 4px; }
