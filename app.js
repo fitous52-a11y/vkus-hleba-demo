@@ -19,16 +19,64 @@ $('#order-online').addEventListener('click', event => {
  update()
  modal.showModal()
 })
-$('#order-for-date').addEventListener('click', event => {
- if (!Object.values(cart).some(count => count > 0)) {
-  filter(0)
-  return
+const preorder = $('#preorder-dialog')
+if (preorder) {
+ const kind = $('#preorder-kind')
+ const flavor = $('#preorder-flavor')
+ const weight = $('#preorder-weight')
+ const when = $('#preorder-when')
+ const options = {
+  pie: {
+   label: 'Начинка',
+   flavors: ['Яблоко с клюквой', 'Ягодная', 'Яблоко — уточнить', 'Клюква с корицей — уточнить', 'Другая начинка — уточнить'],
+   weights: ['500 г', '1 кг']
+  },
+  cake: {
+   label: 'Вид торта',
+   flavors: ['Медовик', 'Сметанный', 'Прага', 'Панчо', 'Красный бархат — уточнить'],
+   weights: ['Около 1 кг', 'Другой вес — уточнить']
+  }
  }
- event.preventDefault()
- update()
- modal.showModal()
- fields.when.focus()
-})
+ const dateFormat = new Intl.DateTimeFormat('ru-RU', {
+  dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Moscow'
+ })
+ function updatePreorderSummary() {
+  const request = [kind.selectedOptions[0].text, flavor.value, weight.value]
+  if (when.value) request.push(dateFormat.format(new Date(when.value + ':00+03:00')) + ' МСК')
+  const estimate = kind.value === 'pie' && flavor.selectedIndex === 0
+   ? ' По телефону называли ' + (weight.selectedIndex === 0 ? '400 ₽' : '850 ₽') + '. Уточните актуальную цену.'
+   : ''
+  $('#preorder-summary').textContent = request.join(' · ') + '.' + estimate
+ }
+ function updatePreorderOptions() {
+  const group = options[kind.value]
+  $('#preorder-flavor-label').textContent = group.label
+  flavor.replaceChildren(...group.flavors.map(name => new Option(name)))
+  weight.replaceChildren(...group.weights.map(size => new Option(size)))
+  updatePreorderSummary()
+ }
+ kind.addEventListener('change', updatePreorderOptions)
+ flavor.addEventListener('change', updatePreorderSummary)
+ weight.addEventListener('change', updatePreorderSummary)
+ when.addEventListener('input', updatePreorderSummary)
+ $('#order-for-date').addEventListener('click', event => {
+  event.preventDefault()
+  preorder.showModal()
+  kind.focus()
+ })
+ updatePreorderOptions()
+} else {
+ $('#order-for-date').addEventListener('click', event => {
+  if (!Object.values(cart).some(count => count > 0)) {
+   filter(0)
+   return
+  }
+  event.preventDefault()
+  update()
+  modal.showModal()
+  fields.when.focus()
+ })
+}
 fields.method.onchange = syncDelivery
 window.addEventListener('pageshow', syncDelivery)
 syncDelivery()
