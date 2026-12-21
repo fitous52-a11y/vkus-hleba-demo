@@ -133,3 +133,16 @@ input[type=checkbox]{width:20px;height:20px;vertical-align:middle}
 
 
 .actions .primary { padding-inline: 20px; text-align: center; }
+#preorder-dialog { width: min(590px, 96%); }
+.preorder-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.preorder-heading h2 { margin: 0; font-size: clamp(26px, 5vw, 36px); }
+.preorder-heading form { margin: 0; }
+.dialog-close { justify-content: center; width: 44px; height: 44px; padding: 0; font-size: 24px; line-height: 1; }
+.preorder-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.preorder-fields label { min-width: 0; margin: 0; }
+.preorder-fields select, .preorder-fields input { min-width: 0; }
+.preorder-summary { padding: 12px; border-radius: 10px; background: var(--peach); }
+.preorder-note { color: #705542; font-size: 14px; }
+@media (max-width: 460px) {
+  .preorder-fields { grid-template-columns: 1fr; }
+}
