@@ -1,0 +1,21 @@
+.primary.mira-launch { position: fixed; right: max(14px, 3vw); bottom: max(14px, env(safe-area-inset-bottom)); z-index: 4; padding: 5px 16px 5px 5px; gap: 8px; }
+.mira-avatar { object-fit: cover; border-radius: 50%; flex: 0 0 44px; }
+.mira-identity { display: flex; align-items: center; gap: 10px; }
+#mira-dialog { width: min(460px, 95vw); max-height: 90dvh; padding: 18px; }
+#mira-dialog[open] { display: grid; grid-template-rows: auto minmax(100px, 44dvh) auto auto; gap: 12px; }
+.mira-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.mira-heading h2 { margin: 0; font-size: 32px; }
+.mira-thread { overflow: auto; overscroll-behavior: contain; padding: 4px; }
+.mira-message { margin: 0 0 10px; padding: 10px 12px; border-radius: 12px; white-space: pre-line; overflow-wrap: anywhere; }
+.mira-reply { background: var(--peach); }
+.mira-visitor { background: white; border: 1px solid var(--line); margin-left: 28px; }
+.mira-suggestions { display: flex; flex-wrap: wrap; gap: 6px; }
+.mira-suggestions button, .mira-card button { padding: 0 10px; font-size: 13px; }
+#mira-dialog form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 8px; align-items: end; }
+#mira-dialog label { grid-column: 1 / -1; margin: 0; }
+#mira-dialog input { margin: 0; min-height: 44px; }
+#mira-dialog form button { min-height: 44px; padding-inline: 12px; }
+.mira-card { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 10px; padding: 10px; border: 1px solid var(--line); border-radius: 12px; background: white; }
+.mira-card img { width: 70px; height: 64px; object-fit: cover; border-radius: 8px; }
+.mira-card p { margin: 4px 0; font-size: 13px; }
+.mira-card button { background: var(--peach); }
