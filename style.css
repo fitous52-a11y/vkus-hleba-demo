@@ -156,10 +156,11 @@ input[type=checkbox]{width:20px;height:20px;vertical-align:middle}
   .preorder-fields { grid-template-columns: 1fr; }
 }
 
+#showroom{padding:0 var(--pad) 64px}
 #showroom .showroom-card{display:grid;grid-template-columns:1.16fr 1fr;overflow:hidden;border-radius:22px;border:1px solid var(--line);background:var(--peach)}
 #showroom img{width:100%;height:100%;min-height:290px;max-height:400px;display:block;object-fit:cover}
 .showroom-copy{padding:clamp(22px,4vw,55px);align-self:center}
 .showroom-copy h2{margin:0}
 .showroom-copy p{max-width:38ch;margin:12px 0 20px}
 .showroom-copy .primary{display:inline-flex;align-items:center;min-height:46px}
-@media(max-width:700px){#showroom .showroom-card{grid-template-columns:1fr}#showroom img{min-height:0;height:clamp(135px,43vw,245px)}}
+@media(max-width:700px){#showroom{padding:0 5vw 40px}#showroom .showroom-card{grid-template-columns:1fr}#showroom img{min-height:0;height:clamp(135px,43vw,245px)}}
