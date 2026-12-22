@@ -1,0 +1,239 @@
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Вкус хлеба · Витрина</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#201910;color:#fff4db;font:16px Arial;overflow:hidden}canvas{touch-action:none;display:block}button,dialog{background:#fff5e3;color:#361f13;border:0;border-radius:22px;padding:13px;font:bold 16px Arial;cursor:pointer}#entry{position:fixed;inset:0;background:linear-gradient(transparent 46%,#170900eb),var(--door) center/auto 100% no-repeat,#21170f;width:100%;height:100%;border-radius:0;color:white;z-index:5;padding-top:49vh}b{font:42px Georgia}span,#cart{display:inline-block;background:#ffb574;padding:15px 20px;border-radius:30px;color:#391b09}header,footer{position:fixed;left:0;width:100%;text-align:center;pointer-events:none;padding:14px;background:linear-gradient(#160c06d9,transparent)}footer{bottom:0;background:linear-gradient(transparent,#160c06ee);padding:10px 0 16px}button{pointer-events:auto}small{display:block;margin:8px 0}dialog{width:min(440px,96vw);cursor:auto}dialog::backdrop{background:#130b08aa}article{display:flex;align-items:center;border-bottom:1px solid tan}article div{flex:1}article button{font-size:21px}#msg{color:#ffcf98}
+@media(max-width:430px){footer button,#cart{font-size:14px;padding:12px 9px}footer{padding-bottom:6px}}
+.back-to-site{display:inline-block;pointer-events:auto;color:#fff4db;padding:8px;font-size:14px;text-underline-offset:3px}
+</style>
+<button id=entry><b>Вкус хлеба</b><p>Нижний Новгород · Октябрьской Революции, 43</p><span>Нажми, чтобы войти внутрь →</span></button>
+<header>Нажми на ценник, чтобы купить<small id=msg>Потяните для обзора · Стрелки для движения</small></header>
+<footer><button onclick="step(-1.62,0)">←</button> <button onclick="step(0,.55)" aria-label="Вперёд">↑</button> <button id=cart>Корзина · 0</button> <button onclick="step(0,-.55)" aria-label="Назад">↓</button> <button onclick="step(1.62,0)">→</button><small>Демо · цены из каталога требуют уточнения</small><button onclick="entry.hidden=false">К выходу</button> <button onclick="resetView()">К витрине</button> <button id=walk>К Мире →</button> <a href="../" class="back-to-site">На сайт пекарни</a></footer>
+<button hidden id=ask style="position:fixed;transform:translate(-50%,-50%);white-space:nowrap;background:#ffbc80" onclick="chat.showModal()">Спросить у Миры</button>
+<dialog id=chat><button style="float:right" onclick="chat.close()">Закрыть</button><h2>Мира</h2><p id=answers style="white-space:pre-line">Расскажу про хлеб, пироги и торты. Что вас интересует?</p><form id=question><input required maxlength=300 placeholder="Какие есть пироги?" style="padding:12px;width:100%;font-size:16px"><button style="background:#ffbc80">Отправить</button></form></dialog>
+<script src="../mira-catalog.js"></script>
+<dialog id=bag></dialog>
+<script src="three.js"></script><script src="../catalog-data.js"></script>
+<script>
+const photos={"0": "0.webp", "1": "1.webp", "2": "2.webp", "3": "3.webp", "4": "4.webp", "5": "5.webp", "6": "6.webp", "7": "7.webp", "10": "10.webp", "12": "12.webp", "13": "13.webp"}, tiles=["diff.webp", "nor_gl.webp", "rough.webp"], portrait="mira.webp"
+const T=THREE,P=bakeryCatalog.products,S=new T.Scene,C=new T.PerspectiveCamera(51,1,.05,60),R=new T.WebGLRenderer({antialias:true}),A=R.domElement,Q=P.map(()=>0),targets=[]
+document.body.append(A);entry.style.setProperty('--door','url('+photos[13]+')');entry.onclick=()=>{resetView();entry.hidden=true}
+let x=innerWidth<700?-.81:0,z=innerWidth<700?4.35:5.3,X=x,Z=z
+function size(){C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix();R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(innerWidth,innerHeight)}onresize=size;size()
+function add(g,m,a,b,c){let o=new T.Mesh(g,m);S.add(o);o.position.set(a,b,c);return o}
+function box(w,h,l,a,b,c,color){return add(new T.BoxGeometry(w,h,l),new T.MeshStandardMaterial({color}),a,b,c)}
+function mat(t){t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return new T.MeshBasicMaterial({map:t})}
+let pics=Object.fromEntries(Object.keys(photos).map(i=>[i,mat(new T.TextureLoader().load(photos[i]))]))
+function panel(w,h,a,b,c,m){return add(new T.PlaneGeometry(w,h),m,a,b,c)}
+function label(str,sub,w,h,a,b,c){
+let e=document.createElement('canvas');e.width=768;e.height=240;let d=e.getContext('2d');if(sub){
+d.fillStyle='#ffefd2';d.beginPath();d.roundRect(0,0,768,240,26);d.fill();d.strokeStyle='#ac7941';d.lineWidth=4;d.beginPath();d.roundRect(9,9,750,222,20);d.stroke()
+d.fillStyle='#392415';d.font='bold 54px Georgia';d.fillText(str,37,96,544)
+d.font='bold 80px Georgia';d.fillStyle='#89401d';d.fillText(sub,38,191)
+d.beginPath();d.arc(666,120,67,0,7);d.fill();d.fillStyle='#fff4dc';d.fillRect(632,115,68,10);d.fillRect(661,86,10,68)
+let card=panel(w,h,a,b,c,mat(new T.CanvasTexture(e)));card.material.transparent=true;return card}
+d.fillStyle=sub?'#fff2dc':'#142c32';d.fillRect(0,0,768,240);d.textAlign='center';d.fillStyle=sub?'#381b0f':'#ffdfaa';d.font='bold 59px Georgia';d.fillText(str,384,sub?90:142,720);d.font='bold 90px Arial';d.fillText(sub,384,201);return panel(w,h,a,b,c,mat(new T.CanvasTexture(e)))}
+S.background=new T.Color(0x293133);S.add(new T.HemisphereLight(0xffefd7,0xb39881,1.1))
+box(12,6,.1,0,3,-2,0x12313a);box(12,.1,10,0,4.6,2,0x41342f)
+
+const maps=tiles.map((url,i)=>{let t=new T.TextureLoader().load(url);if(!i)t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(3,3);t.anisotropy=8;return t})
+add(new T.PlaneGeometry(16,16),new T.MeshStandardMaterial({map:maps[0],normalMap:maps[1],roughnessMap:maps[2],roughness:.72}),0,0,2).rotation.x=-Math.PI/2
+const key=new T.DirectionalLight(0xffefd7,1.3);key.position.set(-4,5,4);S.add(key)
+
+const timber = 0x68402b
+const trim = 0xc99552
+const enamel = 0x193b40
+const plaster = 0xe7d4b8
+
+// The floor is y=0. All the cabinets share the same recessed toe kick.
+function cabinet(center, height) {
+  box(1.54,.105,1.15,center,.0525,0,0x231913)
+  box(1.615,height-.1,1.36,center,(height+.1)/2,0,timber)
+  for(const offset of [-.39,.39]) {
+    const front = center+offset
+    box(.765,height-.14,.048,front,height/2+.05,.69,enamel)
+    box(.68,height-.22,.02,front,height/2+.05,.718,0x255057)
+    box(.19,.022,.055,front,height-.095,.747,trim)
+  }
+  box(1.62,.055,1.49,center,height+.0275,0,0x40291c)
+  box(1.615,.014,.025,center,height+.018,.75,trim)
+}
+
+function cylinder(radius,height,x,y,z,color){
+  return add(new T.CylinderGeometry(radius,radius,height,40),
+    new T.MeshStandardMaterial({color}),x,y,z)
+}
+
+for(const side of [-1,1]){
+  box(.18,4.6,9,side*5.49,2.3,2.5,plaster)
+  box(.08,1.03,9,side*5.36,.515,2.5,enamel)
+  box(.13,.13,9,side*5.32,.065,2.5,0x302319)
+  box(.15,.06,9,side*5.31,1.05,2.5,timber)
+  box(.17,.13,9,side*5.32,4.47,2.5,timber)
+  for(let n=0;n<12;n++) box(.045,.88,.045,side*5.3,.57,-1.7+n*.74,0x31535a)
+  for(const [index,depth] of [1.65,3.8,5.95].entries()){
+    box(.09,1.31,1.31,side*5.34,2.15,depth,timber)
+    box(.025,1.23,1.23,side*5.28,2.15,depth,0xffefd7)
+    const photo = pics[side<0?[1,2,3][index]:[6,0,4][index]]
+    panel(1.06,1.06,side*5.26,2.15,depth,photo).rotation.y=-side*Math.PI/2
+  }
+}
+// Café corner along the left wall.
+box(.59,.43,4.6,-4.98,.215,3.83,timber)
+box(.62,.1,4.62,-4.96,.48,3.83,0x995433)
+box(.11,.52,4.62,-5.22,.77,3.83,0x88442b)
+for(const depth of [2.4,4,5.6]){
+  cylinder(.32,.055,-4.17,.028,depth,0x231d18)
+  cylinder(.055,.75,-4.17,.4,depth,0x33261a)
+  cylinder(.49,.07,-4.17,.78,depth,timber)
+  cylinder(.48,.015,-4.17,.82,depth,0xc58a56)
+  cylinder(.09,.18,-4.17,.915,depth,0xede0c9)
+  cylinder(.081,.005,-4.17,1.007,depth,0x452a16)
+}
+box(10.98,4.6,.18,0,2.3,7.05,plaster)
+box(10.8,.14,.12,0,.07,6.91,timber)
+box(1.62,2.72,.16,0,1.36,6.86,timber)
+box(1.44,2.63,.085,0,1.315,6.74,enamel)
+box(1.26,1.78,.04,0,1.56,6.68,0xacc4c4)
+box(.045,1.78,.06,0,1.56,6.64,timber)
+box(1.29,.045,.06,0,1.6,6.64,timber)
+box(.045,.42,.13,.58,1.1,6.59,trim)
+label('Выход','',1.14,.36,0,2.99,6.88).rotation.y=Math.PI
+for(const side of [-1,1]){
+  box(3.65,2.18,.18,side*3.1,1.92,6.85,timber)
+  box(3.49,2.04,.12,side*3.1,1.92,6.71,0xc0d4d7)
+  for(const offset of [-.59,.59]) box(.055,2.04,.12,side*3.1+offset,1.92,6.61,timber)
+  box(3.77,.09,.38,side*3.1,.84,6.71,timber)
+}
+label('Вкус хлеба','',2.08,.64,0,2.72,-1.8)
+for(let j=0;j<4;j++){
+let a=(j-1.5)*1.62
+cabinet(a,.465)
+for(let s of [-.79,.79])box(.04,1.75,1.34,a+s,1.25,0,0x282321)
+box(1.62,.06,1.36,a,2.12,0,0x35251c)
+box(.014,1.52,.014,a,3.86,0,0x211916)
+
+let brass=new T.MeshStandardMaterial({color:0xc38a4a,metalness:.55,roughness:.29})
+let shade=new T.MeshStandardMaterial({color:0x273033,metalness:.45,roughness:.3,side:T.DoubleSide})
+add(new T.LatheGeometry([[.34,0],[.345,.012],[.326,.024],[.27,.05],[.21,.1],[.16,.17],[.13,.23],[.08,.26],[.06,.27]].map(v=>new T.Vector2(...v)),64),shade,a,2.77,0)
+add(new T.CylinderGeometry(.047,.065,.16,32),brass,a,3.09,0)
+add(new T.TorusGeometry(.34,.009,12,64),brass,a,2.77,0).rotation.x=Math.PI/2
+add(new T.SphereGeometry(.31,48,20),new T.MeshBasicMaterial({color:0xffe6ad}),a,2.77,0).scale.y=.14
+let glow=document.createElement('canvas');glow.width=glow.height=128;let g=glow.getContext('2d'),gr=g.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'#ffdea19a');gr.addColorStop(1,'#ffb45700');g.fillStyle=gr;g.fillRect(0,0,128,128)
+let halo=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(glow),depthWrite:false,blending:T.AdditiveBlending}));halo.position.set(a,2.68,.22);halo.scale.set(1.25,.68,1);S.add(halo)
+box(1.55,.022,.04,a,2.085,.66,0xe3aa6a)
+box(1.57,.026,.03,a,.12,.69,0xb88b54)
+
+let l=new T.PointLight(0xffc580,4,5);l.position.set(a,2.9,.65);S.add(l)
+for(let row=0;row<2;row++){
+let i=j+4*row,y=1.37-row*.81
+box(1.57,.08,1.3,a,y,0,0x97633b)
+panel(1.27,.68,a,y+.41,.34,pics[P[i].id])
+
+let t=label(P[i].name,P[i].price/100+' ₽',1.04,.325,a,y-.06,.85);t.userData.id=i;targets.push(t)
+}
+add(new T.BoxGeometry(1.54,1.53,.01),new T.MeshPhongMaterial({transparent:true,opacity:.065,color:0xfffaff,shininess:90}),a,1.32,.66)
+}
+function change(i,v){Q[i]=Math.max(0,Q[i]+v);let total=Q.reduce((a,b,i)=>a+b*P[i].price/100,0);cart.textContent='Корзина · '+Q.reduce((a,b)=>a+b)+' · '+total+' ₽';msg.textContent=P[i].name+' × '+Q[i];if(bag.open)show()}
+function show(){bag.innerHTML='<h2>'+cart.textContent+'</h2>'+Q.map((q,i)=>q?'<article><div>'+P[i].name+'<br>'+q*P[i].price/100+' ₽</div><button onclick="change('+i+',-1)">−</button>'+q+'<button onclick="change('+i+',1)">+</button></article>':'').join('')+'<p>Демонстрационная корзина. Заказ в пекарню не отправляется.</p><button onclick="bag.close()">Вернуться к витрине</button>';if(!bag.open)bag.showModal()}
+cart.onclick=show
+let yaw=0, pitch=-.105, drag=null
+const clamp=T.MathUtils.clamp
+function step(side,forward){
+  x+=Math.cos(yaw)*side-Math.sin(yaw)*forward
+  z-=Math.sin(yaw)*side+Math.cos(yaw)*forward
+}
+function resetView(){
+  yaw=0
+  pitch=-.105
+  x=innerWidth<700?-.81:0
+  z=innerWidth<700?4.35:5.3
+}
+A.onpointerdown=e=>{
+  if(!e.isPrimary)return
+  A.setPointerCapture(e.pointerId)
+  drag={x:e.clientX,y:e.clientY,yaw,pitch,moved:false}
+}
+A.onpointermove=e=>{
+  if(!drag||!e.isPrimary)return
+  const dx=e.clientX-drag.x, dy=e.clientY-drag.y
+  if(!drag.moved && Math.hypot(dx,dy)<7)return
+  drag.moved=true
+  yaw=drag.yaw+dx*Math.PI/Math.max(360,innerWidth)
+  pitch=clamp(drag.pitch+dy*1.7/innerHeight,-1.28,1.22)
+}
+A.onpointercancel=()=>drag=null
+A.onpointerup=e=>{
+  if(!e.isPrimary||!drag)return
+  const tapped=!drag.moved && Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<8
+  drag=null
+  if(!tapped)return
+  const ray=new T.Raycaster()
+  ray.setFromCamera({x:e.clientX/innerWidth*2-1,y:1-e.clientY/innerHeight*2},C)
+  const hit=ray.intersectObjects(targets)[0]
+  if(hit)change(hit.object.userData.id,1)
+}
+A.onwheel=e=>step(0,-clamp(e.deltaY*.003,-.6,.6))
+window.addEventListener('keydown',e=>{
+  if(!entry.hidden||chat.open||bag.open)return
+  switch(e.code){
+    case 'ArrowLeft':yaw+=.18;break
+    case 'ArrowRight':yaw-=.18;break
+    case 'KeyW':case 'ArrowUp':step(0,.35);break
+    case 'KeyS':case 'ArrowDown':step(0,-.35);break
+    case 'KeyA':step(-.35,0);break
+    case 'KeyD':step(.35,0);break
+    case 'Home':resetView();break
+    default:return
+  }
+  e.preventDefault()
+})
+
+const mira=createMiraCatalog(bakeryCatalog),historyM=[]
+question.onsubmit=e=>{e.preventDefault();let q=question.elements[0].value;answers.textContent=mira.respond(q,historyM).reply;historyM.push({role:'user',content:q});question.reset()}
+panel(1.59,1.59,4.05,1.35,.49,mat(new T.TextureLoader().load(portrait)))
+cabinet(4.05,.55)
+for(const edge of [3.27,4.83]){
+  box(.065,1.64,1.36,edge,1.42,0,0x32271f)
+  box(.019,1.61,.024,edge,1.42,.69,trim)
+}
+box(1.69,.105,1.58,4.05,2.24,0,timber)
+box(1.69,.019,.035,4.05,2.24,.79,trim)
+box(1.46,.025,.12,4.05,2.18,.55,0xffdb9c)
+for(let i=0;i<5;i++){
+  const height=.18+(i%3)*.06
+  cylinder(.11,height,3.49+i*.28,2.293+height/2,.22,i%2?enamel:0xe9ce99)
+  cylinder(.115,.033,3.49+i*.28,2.31+height,.22,trim)
+}
+walk.onclick=()=>{
+  X=x=4.05
+  Z=z=3.12
+  yaw=0
+  pitch=-.09
+}
+const anchor=new T.Vector3()
+let previousFrame=''
+T.DefaultLoadingManager.onLoad=()=>{previousFrame=''}
+window.addEventListener('resize',()=>{previousFrame=''})
+A.addEventListener('webglcontextrestored',()=>{previousFrame=''})
+function render(){
+  requestAnimationFrame(render)
+  x=clamp(x,-3.29,4.62)
+  z=clamp(z,1.58,6.12)
+  X=Math.abs(X-x)<.01?x:X+(x-X)*.2
+  Z=Math.abs(Z-z)<.01?z:Z+(z-Z)*.2
+  const frame=[X,Z,yaw,pitch,innerWidth,innerHeight].join(',')
+  if(frame===previousFrame)return
+  previousFrame=frame
+  C.position.set(X,1.58,Z)
+  C.rotation.set(pitch,yaw,0,'YXZ')
+  C.updateMatrixWorld()
+  anchor.set(4.05,.94,.49).project(C)
+  ask.hidden=Z>=3.96||Math.abs(X-4.05)>1.25||Math.abs(anchor.z)>1||
+    Math.abs(anchor.x)>1-175/innerWidth||anchor.y< -1+310/innerHeight||anchor.y>.72
+  ask.style.left=(anchor.x+1)*50+'%'
+  ask.style.top=(1-anchor.y)*50+'%'
+  R.render(S,C)
+}
+render()
+</script></html>
+
+
