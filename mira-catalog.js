@@ -37,8 +37,10 @@ globalThis.createMiraCatalog = function createMiraCatalog(catalog) {
        : p.price == null ? 'Цена по согласованию' : money(p.price) + ' · справочно'
    }))
    let reply
+  let needsHelp = false
    if (/аллерг|состав|орех|глютен/.test(value)) {
-     reply = 'Состав и сведения об аллергенах уточните у пекарни перед заказом.'
+     reply = 'В каталоге нет подтверждённых сведений о составе и аллергенах. Можно написать в пекарню и уточнить.'
+   needsHelp = true
    } else if (cards.length) {
      const size = /полкило|500\s*г|0[,.]5\s*кг/.test(value) ? '500 г' : /1\s*кг|килограмм/.test(value) ? '1 кг' : null
      const details = selected.map((p, index) => {
@@ -47,11 +49,13 @@ globalThis.createMiraCatalog = function createMiraCatalog(catalog) {
      })
      reply = details.join('\n') + '\n' + uncertain
    } else if (/достав|самовывоз|адрес|телефон|выходн/.test(value)) {
-     reply = 'Пекарня на улице Октябрьской Революции, 43. Возможность доставки, дату и точку самовывоза согласуйте по телефону.'
+     reply = 'Пекарня находится на улице Октябрьской Революции, 43. Если нужно уточнить условия доставки или самовывоза, можно написать в пекарню.'
+   needsHelp = true
    } else {
-     reply = 'Подскажу по хлебу, пирогам и тортам. Какую выпечку или начинку вы ищете?'
+     reply = 'По этому вопросу у меня пока нет точного ответа. Можно написать в пекарню или спросить меня о хлебе, пирогах и тортах.'
+   needsHelp = true
    }
-   return { reply, cards, phone: '+79200506230', mode }
+   return { reply, cards, needsHelp, mode }
  }
 
 

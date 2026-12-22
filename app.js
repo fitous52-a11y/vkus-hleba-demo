@@ -25,6 +25,25 @@ if (preorder) {
  const flavor = $('#preorder-flavor')
  const weight = $('#preorder-weight')
  const when = $('#preorder-when')
+ const note = $('#preorder-comment')
+ const requestForm = $('#preorder-request')
+ const status = $('#preorder-status')
+ preorder.addEventListener('input', () => { if (status) status.textContent = '' })
+ requestForm?.addEventListener('submit', event => {
+  event.preventDefault()
+  const request = {
+   kind: kind.value, flavor: flavor.value, weight: weight.value,
+   when: when.value, comment: note.value.trim()
+  }
+  try {
+   const previous = JSON.parse(localStorage.getItem('vkus-demo-preorders') || '[]')
+   previous.push(request)
+   localStorage.setItem('vkus-demo-preorders', JSON.stringify(previous))
+   status.textContent = 'Тестовая заявка сохранена в браузере. Она не отправлена в пекарню.'
+  } catch {
+   status.textContent = 'Не удалось сохранить заявку в браузере. Проверьте настройки хранения и попробуйте ещё раз.'
+  }
+ })
  const options = {
   pie: {
    label: 'Начинка',

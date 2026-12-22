@@ -33,7 +33,14 @@
    <button type="submit" class="primary">Отправить</button>
   </form>
  `
- document.body.append(button, dialog)
+ document.body.append(dialog)
+ const narrowScreen = window.matchMedia('(max-width: 760px)')
+ function positionLauncher() {
+  if (narrowScreen.matches) document.querySelector('.intro').append(button)
+  else document.body.insertBefore(button, dialog)
+ }
+ positionLauncher()
+ narrowScreen.addEventListener('change', positionLauncher)
  const thread = dialog.querySelector('.mira-thread')
  const form = dialog.querySelector('form')
  const input = dialog.querySelector('#mira-input')
@@ -51,6 +58,14 @@
   thread.append(message)
   thread.scrollTop = thread.scrollHeight
   return message
+ }
+
+ function addWrittenContact(message) {
+  const link = document.createElement('a')
+  link.className = 'mira-contact'
+  link.href = 'sms:+79200506230?body=' + encodeURIComponent('Здравствуйте! Вопрос к пекарне «Вкус хлеба». ' + message)
+  link.textContent = 'Написать SMS в пекарню'
+  thread.append(link)
  }
 
  function cardFor(product) {
@@ -102,7 +117,7 @@
  dialog.querySelectorAll('.mira-suggestions button').forEach(example => {
   example.addEventListener('click', () => {
    input.value = example.textContent
-   form.requestSubmit()
+   input.focus()
   })
  })
 
@@ -131,17 +146,15 @@
    }
    if (typeof data.reply !== 'string') throw Error('Missing reply')
    wait.remove()
-   append(data.reply, 'reply')
+   const reply = append(data.reply, 'reply')
    history.push({ role: 'user', content: message }, { role: 'assistant', content: data.reply })
    if (history.length > 10) history.splice(0, history.length - 10)
    for (const product of (data.cards || []).slice(0, 3)) thread.append(cardFor(product))
-   thread.scrollTop = thread.scrollHeight
+   if (data.needsHelp) addWrittenContact(message)
+   thread.scrollTop = reply.offsetTop
   } catch {
-   wait.textContent = 'Чат сейчас недоступен. Можно открыть меню или позвонить в пекарню.'
-   const link = document.createElement('a')
-   link.href = 'tel:+79200506230'
-   link.textContent = 'Позвонить в пекарню'
-   thread.append(link)
+   wait.textContent = 'Чат сейчас недоступен. Можно повторить вопрос или написать в пекарню.'
+   addWrittenContact(message)
    input.value = message
   } finally {
    pending = false

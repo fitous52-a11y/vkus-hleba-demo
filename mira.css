@@ -19,3 +19,11 @@
 .mira-card img { width: 70px; height: 64px; object-fit: cover; border-radius: 8px; }
 .mira-card p { margin: 4px 0; font-size: 13px; }
 .mira-card button { background: var(--peach); }
+
+.mira-heading, .mira-avatar, .mira-launch { user-select: none; -webkit-user-select: none; }
+.mira-heading img, .mira-launch img { pointer-events: none; }
+.mira-thread { position: relative; }
+.mira-contact { color: var(--rust); text-decoration: underline; text-underline-offset: 3px; justify-content: flex-start; }
+@media (max-width: 760px) {
+  .primary.mira-launch { position: static; margin-top: 12px; }
+}
